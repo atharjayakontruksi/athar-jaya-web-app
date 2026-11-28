@@ -7,7 +7,7 @@ const { PDFDocument, StandardFonts, rgb } = require("pdf-lib");
 dotenv.config();
 const app = express();
 app.use(express.json({limit:"5mb"}));
-app.use(express.static(path.join(__dirname,"public")));
+app.use(express.static(__dirname));
 
 const PORT = process.env.PORT || 3000;
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname,'data');
