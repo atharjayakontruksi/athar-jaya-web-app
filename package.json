@@ -1,0 +1,16 @@
+{
+  "name": "athar-jaya-web-app",
+  "version": "12.0.0",
+  "private": true,
+  "description": "Athar Jaya Kontruksi admin, finance, PO, invoice and WhatsApp Cloud API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "pdf-lib": "^1.17.1"
+  }
+}

@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: athar-jaya-admin
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: DATA_DIR
+        value: /var/data
+      - key: META_ACCESS_TOKEN
+        sync: false
+      - key: META_PHONE_NUMBER_ID
+        sync: false
+      - key: META_API_VERSION
+        value: v27.0
+    disk:
+      name: athar-jaya-data
+      mountPath: /var/data
+      sizeGB: 1

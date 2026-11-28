@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Athar Jaya Kontruksi — Admin & Finance</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--muted:#6b7680;--line:#e4e8ec;--brand:#17212b;--accent:#f4b400;--ok:#168a54;--danger:#c43d3d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.side{width:250px;background:#111820;color:#fff;padding:20px 14px;position:fixed;inset:0 auto 0 0;overflow:auto}.brand{font-weight:800;font-size:18px;padding:8px 10px 22px}.brand small{display:block;color:#9ba7b2;font-weight:500;font-size:11px;margin-top:4px}.nav button{display:block;width:100%;text-align:left;background:transparent;color:#cbd3da;border:0;padding:11px 12px;border-radius:8px;margin:3px 0}.nav button:hover,.nav button.active{background:#202c38;color:#fff}.main{margin-left:250px;width:calc(100% - 250px);padding:26px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.top h1{margin:0;font-size:25px}.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 2px 8px #11182008}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:24px;font-weight:800;margin-top:7px}.stat .sub{font-size:11px;color:var(--muted);margin-top:5px}
+.section{margin-top:18px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.section-head h2{font-size:16px;margin:0}.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px}.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}.btn.accent{background:var(--accent);border-color:var(--accent);color:#111}.btn.danger{color:#fff;background:var(--danger);border-color:var(--danger)}
+.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px}.table{width:100%;border-collapse:collapse;min-width:720px}.table th,.table td{padding:11px 12px;border-bottom:1px solid var(--line);font-size:12px;text-align:left}.table th{background:#fafbfc;color:#68737d;font-weight:700}.table tr:last-child td{border-bottom:0}
+.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.search{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:230px}
+.form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:9px;border:1px solid #dfe4e8;border-radius:8px;background:#fff}.field textarea{min-height:75px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi .card{flex:1;min-width:180px}.tag{display:inline-block;padding:4px 7px;border-radius:999px;background:#eef2f5;font-size:10px}.tag.ok{background:#e6f6ee;color:#117044}.tag.warn{background:#fff3d5;color:#805d00}
+.itemrows{margin-top:14px}.itemrow{display:grid;grid-template-columns:1.1fr 2fr .7fr .8fr .9fr 36px;gap:7px;margin-bottom:7px}.itemrow input,.itemrow select{padding:8px;border:1px solid #dfe4e8;border-radius:7px}.totalbox{display:flex;justify-content:flex-end;margin-top:12px}.totals{min-width:300px}.totals div{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}.totals .grand{font-weight:800;font-size:16px;border-top:1px solid var(--line);margin-top:5px;padding-top:10px}
+@media(max-width:900px){.side{width:72px}.brand{font-size:0}.brand small{display:none}.nav button{font-size:0;text-align:center}.nav button:first-letter{font-size:18px}.main{margin-left:72px;width:calc(100% - 72px);padding:16px}.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid,.formgrid{grid-template-columns:1fr}.top{align-items:flex-start;gap:10px}.main{padding:12px}.side{width:60px}.main{margin-left:60px;width:calc(100% - 60px)}.itemrow{grid-template-columns:1fr 1.5fr .6fr .7fr .9fr 32px}}
+</style>
+
+<style id="print-style">
+@media print {
+  body.printing * { visibility:hidden !important; }
+  body.printing #print-area, body.printing #print-area * { visibility:visible !important; }
+  body.printing #print-area { position:absolute; left:0; top:0; width:100%; padding:24px; }
+}
+.print-doc{font-family:Arial,sans-serif;color:#111;background:#fff;padding:10px}
+.print-head{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:16px}
+.print-brand{font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px}.print-brand small{display:block;font-size:9px;font-weight:400;line-height:1.35;margin-top:4px}.print-logo{width:58px;height:58px;object-fit:contain}
+.print-title{text-align:right}.print-title h1{font-size:22px;margin:0}.print-title div{font-size:11px;margin-top:4px}
+.print-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;font-size:11px;margin-bottom:16px}
+.print-meta div{padding:5px 0;border-bottom:1px solid #ddd}
+.print-table{width:100%;border-collapse:collapse;font-size:10px}.print-table th,.print-table td{border:1px solid #bbb;padding:7px}.print-table th{background:#eee}
+.print-totals{width:330px;margin-left:auto;margin-top:12px;font-size:11px}.print-totals div{display:flex;justify-content:space-between;padding:5px}.print-totals .grand{font-size:14px;font-weight:800;border-top:2px solid #111}
+.print-note{font-size:10px;margin-top:20px}.print-sign{display:flex;justify-content:flex-end;margin-top:50px}.signbox{text-align:center;width:220px;font-size:10px}.signbox .space{height:55px}
+</style>
+
+<style>
+.wa-settings{margin-top:18px}.notice{padding:12px;border-radius:9px;background:#fff8df;border:1px solid #f0df9c;font-size:12px;color:#6d5600}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side"><div class="brand">ATHAR JAYA<small>KONTRUKSI · ADMIN & FINANCE</small></div>
+<nav class="nav">
+<button data-page="dashboard">▣ &nbsp; Dashboard</button>
+<button data-page="customer">👤 &nbsp; Customer</button>
+<button data-page="supplier">🏭 &nbsp; Supplier</button>
+<button data-page="item">▤ &nbsp; Barang & Jasa</button>
+<button data-page="project">⌂ &nbsp; Proyek</button>
+<button data-page="sales">🛒 &nbsp; Sales Order</button>
+<button data-page="po">📋 &nbsp; PO Supplier</button>
+<button data-page="invoice">🧾 &nbsp; Invoice</button>
+<button data-page="payment">💳 &nbsp; Pembayaran</button>
+<button data-page="cash">💰 &nbsp; Kas / Bank</button>
+<button data-page="worker">👷 &nbsp; Tukang & Kasbon</button>
+<button data-page="report">▥ &nbsp; Laporan</button>
+</nav></aside>
+<main class="main">
+<div class="top"><h1 id="title">Dashboard</h1><span class="pill">PPN 11% · Athar Jaya Kontruksi · Data tersimpan di browser</span></div>
+
+<section id="dashboard" class="page active">
+<div class="grid">
+<div class="card stat"><div class="label">Saldo Kas & Bank</div><div class="value" id="s-balance">Rp 0</div><div class="sub">otomatis dari transaksi</div></div>
+<div class="card stat"><div class="label">Piutang</div><div class="value" id="s-receivable">Rp 0</div><div class="sub">invoice belum lunas</div></div>
+<div class="card stat"><div class="label">Nilai Proyek</div><div class="value" id="s-project">Rp 0</div><div class="sub">proyek aktif</div></div>
+<div class="card stat"><div class="label">Laba Kotor</div><div class="value" id="s-profit">Rp 0</div><div class="sub">penjualan - biaya tercatat</div></div>
+</div>
+<div class="section"><div class="section-head"><h2>Ringkasan Pajak</h2></div><div class="kpi">
+<div class="card stat"><div class="label">PPN Keluaran</div><div class="value" id="s-out">Rp 0</div></div>
+<div class="card stat"><div class="label">PPN Masukan</div><div class="value" id="s-in">Rp 0</div></div>
+<div class="card stat"><div class="label">Selisih PPN</div><div class="value" id="s-tax">Rp 0</div></div></div></div>
+<div class="section"><div class="section-head"><h2>Transaksi Terbaru</h2></div><div class="table-wrap"><table class="table"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th>Nilai</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+</section>
+
+<section id="customer" class="page"><div class="toolbar"><button class="btn primary" onclick="openMaster('customer')">+ Customer</button><input class="search" id="q-customer" placeholder="Cari customer..." oninput="renderMaster('customer')"></div><div id="customer-table"></div></section>
+<section id="supplier" class="page"><div class="toolbar"><button class="btn primary" onclick="openMaster('supplier')">+ Supplier</button><input class="search" id="q-supplier" placeholder="Cari supplier..." oninput="renderMaster('supplier')"></div><div id="supplier-table"></div></section>
+<section id="item" class="page"><div class="toolbar"><button class="btn primary" onclick="openMaster('item')">+ Barang/Jasa</button><input class="search" id="q-item" placeholder="Cari item..." oninput="renderMaster('item')"></div><div id="item-table"></div></section>
+<section id="project" class="page"><div class="toolbar"><button class="btn primary" onclick="openProject()">+ Proyek</button></div><div id="project-table"></div></section>
+<section id="sales" class="page"><div class="form"><h2 style="margin-top:0">Sales Order</h2><div class="formgrid">
+<div class="field"><label>No. SO</label><input id="so-no"></div><div class="field"><label>Customer</label><select id="so-customer"></select></div><div class="field"><label>Proyek</label><select id="so-project"></select></div>
+<div class="field"><label>Status Pajak</label><select id="so-tax"><option>PPN 11%</option><option>Non-PPN</option></select></div><div class="field"><label>Tanggal</label><input id="so-date" type="date"></div><div class="field"><label>Catatan</label><input id="so-note"></div></div>
+<div class="itemrows" id="so-rows"></div><button class="btn" onclick="addRow('so')">+ Tambah Barang/Jasa</button><div class="totalbox"><div class="totals" id="so-total"></div></div><div class="actions"><button class="btn primary" onclick="saveSO()">Simpan Sales Order</button></div></div><div class="section"><div id="so-table"></div></div></section>
+
+<section id="po" class="page"><div class="form"><h2 style="margin-top:0">PO Supplier · Multi Barang</h2><div class="formgrid">
+<div class="field"><label>No. PO</label><input id="po-no"></div><div class="field"><label>Supplier</label><select id="po-supplier"></select></div><div class="field"><label>Proyek</label><select id="po-project"></select></div>
+<div class="field"><label>Status Pajak</label><select id="po-tax"><option>PPN 11%</option><option>Non-PPN</option></select></div><div class="field"><label>Tanggal</label><input id="po-date" type="date"></div><div class="field"><label>Alamat Kirim</label><input id="po-ship"></div></div>
+<div class="itemrows" id="po-rows"></div><button class="btn" onclick="addRow('po')">+ Tambah Barang</button><div class="totalbox"><div class="totals" id="po-total"></div></div><div class="actions"><button class="btn primary" onclick="savePO()">Simpan PO</button><button class="btn accent" onclick="previewPO()">Preview / Cetak PDF</button><button class="btn" onclick="sendPOWA()">WhatsApp Supplier</button><button class="btn" onclick="waPO()">WhatsApp</button></div></div><div class="section"><div id="po-table"></div></div></section>
+
+<section id="invoice" class="page"><div class="form"><h2 style="margin-top:0">Invoice Customer</h2><div class="formgrid">
+<div class="field"><label>No. Invoice</label><input id="inv-no"></div><div class="field"><label>Customer</label><select id="inv-customer"></select></div><div class="field"><label>Proyek</label><select id="inv-project"></select></div>
+<div class="field"><label>Status Pajak</label><select id="inv-tax"><option>PPN 11%</option><option>Non-PPN</option></select></div><div class="field"><label>Tanggal</label><input id="inv-date" type="date"></div><div class="field"><label>Jatuh Tempo</label><input id="inv-due" type="date"></div></div>
+<div class="itemrows" id="inv-rows"></div><button class="btn" onclick="addRow('inv')">+ Tambah Item</button><div class="totalbox"><div class="totals" id="inv-total"></div></div><div class="actions"><button class="btn primary" onclick="saveInvoice()">Simpan Invoice</button><button class="btn accent" onclick="previewInvoice()">Preview / Cetak PDF</button><button class="btn" onclick="sendInvoiceWA()">WhatsApp Customer</button><button class="btn" onclick="waInvoice()">WhatsApp</button></div></div><div class="section"><div id="inv-table"></div></div></section>
+
+<section id="payment" class="page"><div class="form"><h2 style="margin-top:0">Pembayaran Customer / Supplier</h2><div class="formgrid">
+<div class="field"><label>Jenis</label><select id="pay-type"><option>Customer</option><option>Supplier</option></select></div><div class="field"><label>No. Dokumen</label><input id="pay-doc"></div><div class="field"><label>Tanggal</label><input id="pay-date" type="date"></div>
+<div class="field"><label>Nominal</label><input id="pay-amount" type="number"></div><div class="field"><label>Metode</label><select id="pay-method"><option>Transfer</option><option>Cash</option><option>QRIS</option></select></div><div class="field"><label>Keterangan</label><input id="pay-note"></div></div><div class="actions"><button class="btn primary" onclick="savePayment()">Simpan Pembayaran</button></div></div><div class="section"><div id="pay-table"></div></div></section>
+
+<section id="cash" class="page"><div class="form"><h2 style="margin-top:0">Kas / Bank</h2><div class="formgrid">
+<div class="field"><label>Jenis</label><select id="cash-type"><option>Masuk</option><option>Keluar</option></select></div><div class="field"><label>Tanggal</label><input id="cash-date" type="date"></div><div class="field"><label>Nominal</label><input id="cash-amount" type="number"></div>
+<div class="field"><label>Akun</label><select id="cash-account"><option>Kas</option><option>Bank BCA</option><option>Bank Lain</option><option>QRIS</option></select></div><div class="field"><label>Kategori</label><input id="cash-cat" placeholder="BBM, listrik, material, dll"></div><div class="field"><label>Proyek</label><select id="cash-project"></select></div><div class="field full"><label>Keterangan</label><textarea id="cash-note"></textarea></div></div><div class="actions"><button class="btn primary" onclick="saveCash()">Simpan Transaksi</button></div></div><div class="section"><div id="cash-table"></div></div></section>
+
+<section id="worker" class="page"><div class="toolbar"><button class="btn primary" onclick="openWorker()">+ Tukang/Kasbon</button></div><div id="worker-table"></div></section>
+<section id="report" class="page"><div class="card"><h2>Laporan</h2><p style="color:var(--muted)">Versi v1 menyediakan ringkasan transaksi dari seluruh modul. Gunakan tombol di bawah untuk mengekspor data mentah.</p><button class="btn primary" onclick="exportJSON()">Export Data JSON</button></div><div class="section" id="report-body"></div></section>
+</main></div>
+
+<div id="modal" style="display:none;position:fixed;inset:0;background:#0008;z-index:10;padding:25px;overflow:auto"><div class="form" style="max-width:700px;margin:20px auto"><div id="modal-content"></div></div></div>
+<script>
+const KEY='athar_jaya_v1';
+const blank={customers:[],suppliers:[],items:[],projects:[],sales:[],pos:[],invoices:[],payments:[],cash:[],workers:[]};
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||blank;
+let serverReady=false;
+let editing={so:null,po:null,inv:null};
+async function loadServerState(){try{const r=await fetch('/api/state'); if(r.ok){const j=await r.json(); if(j.state){db=j.state;localStorage.setItem(KEY,JSON.stringify(db));serverReady=true;refreshAll();}}}catch(e){console.warn('Server DB belum tersedia, memakai cache lokal.')}}
+async function save(){localStorage.setItem(KEY,JSON.stringify(db));refreshAll();try{const r=await fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});if(r.ok)serverReady=true;}catch(e){console.warn('Gagal sinkron ke server DB:',e)}}
+
+function rupiah(n){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0)}
+function uid(p){return p+'-'+Date.now().toString(36)}
+function nextDoc(prefix,arr,dateStr){
+  const d=dateStr?new Date(dateStr+'T00:00:00'):new Date();
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
+  const base=`AJK-${y}-${m}-${day}`;
+  const nums=arr.map(x=>String(x.no||'')).filter(x=>x.startsWith(base+'-')).map(x=>parseInt(x.split('-').pop(),10)).filter(Number.isFinite);
+  const n=(nums.length?Math.max(...nums):0)+1;
+  return `${base}-${String(n).padStart(4,'0')}`;
+}
+function setAutoDocNumbers(){
+  if(document.getElementById('so-no')) document.getElementById('so-no').value ||= nextDoc('AJK',db.sales,document.getElementById('so-date')?.value);
+  if(document.getElementById('po-no')) document.getElementById('po-no').value ||= nextDoc('AJK',db.pos,document.getElementById('po-date')?.value);
+  if(document.getElementById('inv-no')) document.getElementById('inv-no').value ||= nextDoc('AJK',db.invoices,document.getElementById('inv-date')?.value);
+}
+function waNumber(v){
+  let n=String(v||'').replace(/[^0-9]/g,'');
+  if(n.startsWith('0')) n='62'+n.slice(1);
+  if(!n.startsWith('62')) n='62'+n;
+  return n;
+}
+function openWA(phone,message){
+  if(!phone){alert('Nomor WhatsApp belum diisi di master data.');return}
+  window.open('https://wa.me/'+waNumber(phone)+'?text='+encodeURIComponent(message),'_blank');
+}
+
+function today(){return new Date().toISOString().slice(0,10)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));const target=document.getElementById(id);if(target)target.classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));const b=document.querySelector(`button[data-page="${id}"]`);if(b)document.getElementById('title').textContent=b.textContent.replace(/[▣👤🏭▤⌂🛒📋🧾💳💰👷▥]/g,'').trim();try{refreshAll()}catch(e){console.error(e)}}
+function opts(arr,placeholder='Pilih...'){return `<option value="">${placeholder}</option>`+arr.map(x=>`<option value="${esc(x.id)}">${esc(x.name||x.no||x.code)}</option>`).join('')}
+function modal(html){document.getElementById('modal-content').innerHTML=html;document.getElementById('modal').style.display='block'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function openMaster(type, id=''){
+let title=type==='customer'?'Customer':type==='supplier'?'Supplier':'Barang & Jasa';
+let arr=db[type==='customer'?'customers':type==='supplier'?'suppliers':'items'];
+let old=arr.find(x=>x.id===id)||{};
+let fields=type==='item'?`<div class="field"><label>Kode Item</label><input id="m-code" value="${esc(old.code||'')}"></div><div class="field"><label>Nama Item/Jasa</label><input id="m-name" value="${esc(old.name||'')}"></div><div class="field"><label>Kategori</label><select id="m-cat"><option ${old.category==='Material'?'selected':''}>Material</option><option ${old.category==='Jasa Pasang'?'selected':''}>Jasa Pasang</option></select></div><div class="field"><label>Satuan</label><input id="m-unit" value="${esc(old.unit||'pcs')}"></div><div class="field"><label>Harga Modal DPP</label><input id="m-cost" type="number" value="${old.cost||0}"></div><div class="field"><label>Harga Jual DPP</label><input id="m-sell" type="number" value="${old.sell||0}"></div><div class="field"><label>Status Pajak</label><select id="m-tax"><option ${old.tax==='PPN 11%'?'selected':''}>PPN 11%</option><option ${old.tax==='Non-PPN'?'selected':''}>Non-PPN</option></select></div>`:
+`<div class="field"><label>Kode</label><input id="m-code" value="${esc(old.code||'')}"></div><div class="field"><label>Nama</label><input id="m-name" value="${esc(old.name||'')}"></div><div class="field"><label>No. WhatsApp</label><input id="m-wa" value="${esc(old.wa||'')}" placeholder="08xxxxxxxxxx"></div><div class="field"><label>Kontak</label><input id="m-contact" value="${esc(old.contact||'')}"></div><div class="field full"><label>Alamat</label><textarea id="m-address">${esc(old.address||'')}</textarea></div>`;
+modal(`<h2>${id?'Edit':'Tambah'} ${title}</h2><div class="formgrid">${fields}</div><div class="actions"><button class="btn" onclick="closeModal()">Batal</button><button class="btn primary" onclick="saveMaster('${type}','${id}')">${id?'Update':'Simpan'}</button></div>`)
+}
+function saveMaster(type,id=''){let o={id:id||uid(type),code:document.getElementById('m-code').value.trim(),name:document.getElementById('m-name').value.trim()};
+if(type==='item'){Object.assign(o,{category:document.getElementById('m-cat').value,unit:document.getElementById('m-unit').value,cost:+document.getElementById('m-cost').value,sell:+document.getElementById('m-sell').value,tax:document.getElementById('m-tax').value})}else Object.assign(o,{contact:document.getElementById('m-contact').value,wa:document.getElementById('m-wa').value,address:document.getElementById('m-address').value});
+if(!o.name){alert('Nama wajib diisi');return}let key=type==='customer'?'customers':type==='supplier'?'suppliers':'items';let i=db[key].findIndex(x=>x.id===o.id);if(i>=0)db[key][i]=o;else db[key].push(o);closeModal();save()}
+function deleteRecord(key,id,label){if(!confirm(`Hapus ${label||'data'} ini? Data yang dihapus tidak dapat dipulihkan.`))return;if(key==='invoices'){const inv=db.invoices.find(x=>x.id===id);if(inv&&inv.paid){alert('Invoice sudah memiliki pembayaran. Hapus pembayaran terkait terlebih dahulu agar saldo tetap konsisten.');return}if(inv)db.payments=db.payments.filter(p=>p.doc!==inv.no)}if(key==='projects'){const used=[...db.sales,...db.pos,...db.invoices,...db.cash].some(x=>x.project===id);if(used){alert('Proyek masih dipakai transaksi. Hapus/ubah transaksi terkait terlebih dahulu.');return}}db[key]=db[key].filter(x=>x.id!==id);save()}
+function duplicateRecord(key,id){let src=db[key].find(x=>x.id===id);if(!src)return;let copy=JSON.parse(JSON.stringify(src));copy.id=uid(key);if(copy.no){const prefix=key==='sales'?'SO':key==='pos'?'PO':key==='invoices'?'INV':'AJK';copy.no=nextDoc(prefix,db[key],src.date||today())}db[key].push(copy);save();alert('Data berhasil diduplikasi. Nomor dokumen baru dibuat otomatis.')}
+function renderMaster(type){let key=type==='customer'?'customers':type==='supplier'?'suppliers':'items';let arr=db[key];let q=(document.getElementById('q-'+type)?.value||'').toLowerCase();arr=arr.filter(x=>(x.name+x.code).toLowerCase().includes(q));
+let cols=type==='item'?['Kode','Nama','Kategori','Satuan','Modal DPP','Jual DPP','Pajak','Aksi']:['Kode','Nama','WhatsApp','Kontak','Alamat','Aksi'];let rows=arr.map(x=>type==='item'?`<tr><td>${esc(x.code)}</td><td>${esc(x.name)}</td><td>${esc(x.category)}</td><td>${esc(x.unit)}</td><td>${rupiah(x.cost)}</td><td>${rupiah(x.sell)}</td><td>${esc(x.tax)}</td><td><button class="btn" onclick="openMaster('${type}','${x.id}')">Edit</button> <button class="btn" onclick="duplicateRecord('${key}','${x.id}')">Duplikat</button> <button class="btn danger" onclick="deleteRecord('${key}','${x.id}','${esc(x.name)}')">Hapus</button></td></tr>`:`<tr><td>${esc(x.code)}</td><td>${esc(x.name)}</td><td>${esc(x.wa)}</td><td>${esc(x.contact)}</td><td>${esc(x.address)}</td><td><button class="btn" onclick="openMaster('${type}','${x.id}')">Edit</button> <button class="btn" onclick="duplicateRecord('${key}','${x.id}')">Duplikat</button> <button class="btn danger" onclick="deleteRecord('${key}','${x.id}','${esc(x.name)}')">Hapus</button></td></tr>`).join('');
+document.getElementById(type+'-table').innerHTML=`<div class="table-wrap"><table class="table"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows||`<tr><td colspan="${cols.length}" class="empty">Belum ada data.</td></tr>`}</tbody></table></div>`}
+function openProject(id=''){let old=db.projects.find(x=>x.id===id)||{};modal(`<h2>${id?'Edit':'Tambah'} Proyek</h2><div class="formgrid"><div class="field"><label>No. Proyek</label><input id="p-no" value="${esc(old.no||`PRJ-${new Date().getFullYear()}-${String(db.projects.length+1).padStart(3,'0')}`)}"></div><div class="field"><label>Nama Proyek</label><input id="p-name" value="${esc(old.name||'')}"></div><div class="field"><label>Customer</label><select id="p-cust">${opts(db.customers)}</select></div><div class="field"><label>Nilai Kontrak</label><input id="p-value" type="number" value="${old.value||0}"></div><div class="field"><label>Status</label><select id="p-status"><option ${old.status==='Berjalan'?'selected':''}>Berjalan</option><option ${old.status==='Draft'?'selected':''}>Draft</option><option ${old.status==='Selesai'?'selected':''}>Selesai</option></select></div><div class="field"><label>Alamat</label><input id="p-address" value="${esc(old.address||'')}"></div></div><div class="actions"><button class="btn" onclick="closeModal()">Batal</button><button class="btn primary" onclick="saveProject('${id}')">${id?'Update':'Simpan'}</button></div>`);if(old.customer)document.getElementById('p-cust').value=old.customer}
+function saveProject(id=''){let o={id:id||uid('prj'),no:document.getElementById('p-no').value,name:document.getElementById('p-name').value,customer:document.getElementById('p-cust').value,value:+document.getElementById('p-value').value,status:document.getElementById('p-status').value,address:document.getElementById('p-address').value};if(!o.name){alert('Nama proyek wajib diisi');return}let i=db.projects.findIndex(x=>x.id===o.id);if(i>=0)db.projects[i]=o;else db.projects.push(o);closeModal();save()}
+function renderProjects(){let rows=db.projects.map(x=>{let c=db.customers.find(c=>c.id===x.customer);return `<tr><td>${esc(x.no)}</td><td>${esc(x.name)}</td><td>${esc(c?.name||'-')}</td><td>${rupiah(x.value)}</td><td><span class="tag ${x.status==='Selesai'?'ok':'warn'}">${x.status}</span></td><td><button class="btn" onclick="openProject('${x.id}')">Edit</button> <button class="btn" onclick="duplicateRecord('projects','${x.id}')">Duplikat</button> <button class="btn danger" onclick="deleteRecord('projects','${x.id}','${esc(x.name)}')">Hapus</button></td></tr>`}).join('');document.getElementById('project-table').innerHTML=`<div class="table-wrap"><table class="table"><thead><tr><th>No</th><th>Proyek</th><th>Customer</th><th>Kontrak</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">Belum ada proyek.</td></tr>`}</tbody></table></div>`}
+function setupSelects(){['so-customer','inv-customer'].forEach(id=>document.getElementById(id).innerHTML=opts(db.customers));['so-project','po-project','inv-project','cash-project'].forEach(id=>document.getElementById(id).innerHTML=opts(db.projects));document.getElementById('po-supplier').innerHTML=opts(db.suppliers)}
+function addRow(kind){let box=document.getElementById(kind+'-rows');let div=document.createElement('div');div.className='itemrow';div.innerHTML=`<select class="r-item" onchange="fillRow(this)">${opts(db.items,'Pilih item...')}</select><input class="r-name" readonly placeholder="Nama"><input class="r-qty" type="number" value="1" min="0" oninput="calcDoc('${kind}')"><input class="r-unit" readonly placeholder="Satuan"><input class="r-price" type="number" value="0" oninput="calcDoc('${kind}')"><button class="btn" onclick="this.parentElement.remove();calcDoc('${kind}')">×</button>`;box.appendChild(div);calcDoc(kind)}
+function fillRow(sel){let it=db.items.find(x=>x.id===sel.value);let r=sel.parentElement;if(it){r.querySelector('.r-name').value=it.name;r.querySelector('.r-unit').value=it.unit;r.querySelector('.r-price').value=it.sell||it.cost||0}calcDoc(sel.closest('.page').id==='po'?'po':sel.closest('.page').id==='invoice'?'inv':'so')}
+function calcDoc(kind){let box=document.getElementById(kind+'-rows');let subtotal=0;box.querySelectorAll('.itemrow').forEach(r=>subtotal+=(+r.querySelector('.r-qty').value||0)*(+r.querySelector('.r-price').value||0));let tax=document.getElementById(kind+'-tax').value==='PPN 11%'?subtotal*.11:0;document.getElementById(kind+'-total').innerHTML=`<div><span>Subtotal/DPP</span><b>${rupiah(subtotal)}</b></div><div><span>PPN 11%</span><b>${rupiah(tax)}</b></div><div class="grand"><span>Total</span><b>${rupiah(subtotal+tax)}</b></div>`}
+function readRows(kind){return [...document.querySelectorAll('#'+kind+'-rows .itemrow')].map(r=>({item:r.querySelector('.r-item').value,name:r.querySelector('.r-name').value,qty:+r.querySelector('.r-qty').value,unit:r.querySelector('.r-unit').value,price:+r.querySelector('.r-price').value,total:(+r.querySelector('.r-qty').value||0)*(+r.querySelector('.r-price').value||0)}))}
+function totals(rows,tax){let dpp=rows.reduce((a,x)=>a+x.total,0);let ppn=tax==='PPN 11%'?dpp*.11:0;return {dpp,ppn,total:dpp+ppn}}
+
+function nextDocNo(prefix, arr){
+  let year=new Date().getFullYear();
+  let max=0;
+  arr.forEach(x=>{let m=String(x.no||'').match(new RegExp('^'+prefix+'-'+year+'-(\\d+)$'));if(m)max=Math.max(max,parseInt(m[1]||0))});
+  return `${prefix}-${year}-${String(max+1).padStart(4,'0')}`;
+}
+function ensureDocNumbers(){
+  let so=document.getElementById('so-no'); if(so && !so.value) so.value=nextDocNo('SO',db.sales);
+  let po=document.getElementById('po-no'); if(po && !po.value) po.value=nextDocNo('PO',db.pos);
+  let inv=document.getElementById('inv-no'); if(inv && !inv.value) inv.value=nextDocNo('INV',db.invoices);
+}
+function waForDoc(kind, no){
+  let text=kind==='PO'?`Halo, Athar Jaya Kontruksi. Saya ingin mengirim/menindaklanjuti PO ${no}.`:`Halo, Athar Jaya Kontruksi. Saya ingin mengirim/menindaklanjuti Invoice ${no}.`;
+  window.open('https://wa.me/6285199687039?text='+encodeURIComponent(text),'_blank');
+}
+function waPO(){let no=document.getElementById('po-no').value;if(!no){alert('Nomor PO belum ada.');return}waForDoc('PO',no)}
+function waInvoice(){let no=document.getElementById('inv-no').value;if(!no){alert('Nomor invoice belum ada.');return}waForDoc('INVOICE',no)}
+
+function editDoc(kind,id){
+  const key=kind==='so'?'sales':kind==='po'?'pos':'invoices';
+  const d=db[key].find(x=>x.id===id); if(!d)return; editing[kind]=id;
+  showPage(kind==='so'?'sales':kind==='po'?'po':'invoice');
+  const p=kind==='so'?'so':kind==='po'?'po':'inv';
+  document.getElementById(p+'-no').value=d.no||''; document.getElementById(p+'-date').value=d.date||today();
+  document.getElementById(p+(kind==='po'?'-supplier':'-customer')).value=kind==='po'?d.supplier:d.customer;
+  document.getElementById(p+'-project').value=d.project||''; document.getElementById(p+'-tax').value=d.tax||'PPN 11%';
+  if(kind==='po')document.getElementById('po-ship').value=d.ship||'';
+  if(kind==='inv')document.getElementById('inv-due').value=d.due||'';
+  if(kind==='so')document.getElementById('so-note').value=d.note||'';
+  document.getElementById(p+'-rows').innerHTML='';
+  (d.rows||[]).forEach(r=>{addRow(kind);const row=document.querySelector('#'+p+'-rows .itemrow:last-child');row.querySelector('.r-item').value=r.item||'';row.querySelector('.r-name').value=r.name||'';row.querySelector('.r-qty').value=r.qty||0;row.querySelector('.r-unit').value=r.unit||'';row.querySelector('.r-price').value=r.price||0;});
+  if(!(d.rows||[]).length)addRow(kind); calcDoc(kind);
+  const b=document.querySelector('#'+(kind==='so'?'sales':kind==='po'?'po':'invoice')+' .actions .btn.primary'); if(b)b.textContent=kind==='so'?'Update Sales Order':kind==='po'?'Update PO':'Update Invoice';
+}
+function cancelDocEdit(kind){editing[kind]=null;const p=kind==='so'?'so':kind==='po'?'po':'inv';document.getElementById(p+'-no').value='';document.getElementById(p+'-rows').innerHTML='';const page=kind==='so'?'sales':kind==='po'?'po':'invoice';const b=document.querySelector('#'+page+' .actions .btn.primary');if(b)b.textContent=kind==='so'?'Simpan Sales Order':kind==='po'?'Simpan PO':'Simpan Invoice';if(document.getElementById(p+'-rows'))addRow(p);if(document.getElementById(p+'-date'))document.getElementById(p+'-date').value=today();ensureDocNumbers();}
+function saveSO(){let date=document.getElementById('so-date').value||today();document.getElementById('so-no').value ||= nextDoc('AJK',db.sales,date);let rows=readRows('so');let t=totals(rows,document.getElementById('so-tax').value);let o={id:editing.so||uid('so'),no:document.getElementById('so-no').value,date,customer:document.getElementById('so-customer').value,project:document.getElementById('so-project').value,tax:document.getElementById('so-tax').value,note:document.getElementById('so-note').value,rows,...t};let i=db.sales.findIndex(x=>x.id===o.id);if(i>=0)db.sales[i]=o;else db.sales.push(o);alert(editing.so?'Sales Order diperbarui':'Sales Order tersimpan');editing.so=null;save()}
+function savePO(){let date=document.getElementById('po-date').value||today();document.getElementById('po-no').value ||= nextDoc('AJK',db.pos,date);let rows=readRows('po');let t=totals(rows,document.getElementById('po-tax').value);let o={id:editing.po||uid('po'),no:document.getElementById('po-no').value,date,supplier:document.getElementById('po-supplier').value,project:document.getElementById('po-project').value,tax:document.getElementById('po-tax').value,ship:document.getElementById('po-ship').value,rows,...t};let i=db.pos.findIndex(x=>x.id===o.id);if(i>=0)db.pos[i]=o;else db.pos.push(o);alert(editing.po?'PO diperbarui':'PO tersimpan');editing.po=null;save()}
+function saveInvoice(){let date=document.getElementById('inv-date').value||today();document.getElementById('inv-no').value ||= nextDoc('AJK',db.invoices,date);let rows=readRows('inv');let t=totals(rows,document.getElementById('inv-tax').value);let old=editing.inv?db.invoices.find(x=>x.id===editing.inv):null;if(old&&old.paid>t.total){alert('Total invoice baru tidak boleh lebih kecil dari total yang sudah dibayar.');return}let o={id:editing.inv||uid('inv'),no:document.getElementById('inv-no').value,date,due:document.getElementById('inv-due').value,customer:document.getElementById('inv-customer').value,project:document.getElementById('inv-project').value,tax:document.getElementById('inv-tax').value,rows,...t,paid:old?.paid||0};let i=db.invoices.findIndex(x=>x.id===o.id);if(i>=0)db.invoices[i]=o;else db.invoices.push(o);alert(editing.inv?'Invoice diperbarui':'Invoice tersimpan');editing.inv=null;save()}
+function savePayment(){let amount=+document.getElementById('pay-amount').value||0;if(amount<=0){alert('Nominal pembayaran harus lebih dari 0.');return}let o={id:uid('pay'),type:document.getElementById('pay-type').value,doc:document.getElementById('pay-doc').value,date:document.getElementById('pay-date').value||today(),amount,method:document.getElementById('pay-method').value,note:document.getElementById('pay-note').value};if(o.type==='Customer'){let inv=db.invoices.find(x=>x.no===o.doc);if(!inv){alert('Invoice tidak ditemukan.');return}if((inv.paid||0)+amount>inv.total){alert('Pembayaran melebihi sisa tagihan invoice.');return}inv.paid=(inv.paid||0)+amount}let signed=o.type==='Customer'?amount:-amount;let cash={id:uid('cash'),type:signed>=0?'Masuk':'Keluar',date:o.date,amount:Math.abs(signed),account:o.method,category:o.type==='Customer'?'Pembayaran Customer':'Pembayaran Supplier',project:'',note:o.note||o.doc};o.cashId=cash.id;db.payments.push(o);db.cash.push(cash);save()}
+function saveCash(){db.cash.push({id:uid('cash'),type:document.getElementById('cash-type').value,date:document.getElementById('cash-date').value||today(),amount:+document.getElementById('cash-amount').value,account:document.getElementById('cash-account').value,category:document.getElementById('cash-cat').value,project:document.getElementById('cash-project').value,note:document.getElementById('cash-note').value});save()}
+function openWorker(){modal(`<h2>Tukang & Kasbon</h2><div class="formgrid"><div class="field"><label>Nama Tukang</label><input id="w-name"></div><div class="field"><label>Proyek</label><select id="w-project">${opts(db.projects)}</select></div><div class="field"><label>Nilai Borongan</label><input id="w-contract" type="number"></div><div class="field"><label>Kasbon</label><input id="w-advance" type="number"></div><div class="field"><label>Pembayaran</label><input id="w-paid" type="number"></div></div><div class="actions"><button class="btn" onclick="closeModal()">Batal</button><button class="btn primary" onclick="saveWorker()">Simpan</button></div>`)}
+function saveWorker(){db.workers.push({id:uid('w'),name:document.getElementById('w-name').value,project:document.getElementById('w-project').value,contract:+document.getElementById('w-contract').value,advance:+document.getElementById('w-advance').value,paid:+document.getElementById('w-paid').value});closeModal();save()}
+function tableDocs(id,arr,headers,rowfn){document.getElementById(id).innerHTML=`<div class="table-wrap"><table class="table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${arr.length?arr.map(rowfn).join(''):`<tr><td colspan="${headers.length}" class="empty">Belum ada data.</td></tr>`}</tbody></table></div>`}
+function renderDocs(){
+ tableDocs('so-table',db.sales,['No SO','Tanggal','Customer','Proyek','DPP','PPN','Total','Aksi'],x=>`<tr><td>${esc(x.no)}</td><td>${x.date}</td><td>${esc(customerName(x.customer))}</td><td>${esc(projectName(x.project))}</td><td>${rupiah(x.dpp)}</td><td>${rupiah(x.ppn)}</td><td>${rupiah(x.total)}</td><td><button class="btn" onclick="editDoc('so','${x.id}')">Edit</button> <button class="btn" onclick="duplicateRecord('sales','${x.id}')">Duplikat</button> <button class="btn danger" onclick="deleteRecord('sales','${x.id}','${esc(x.no)}')">Hapus</button></td></tr>`);
+ tableDocs('po-table',db.pos,['No PO','Tanggal','Supplier','Proyek','DPP','PPN','Total','Aksi'],x=>`<tr><td>${esc(x.no)}</td><td>${x.date}</td><td>${esc(supplierName(x.supplier))}</td><td>${esc(projectName(x.project))}</td><td>${rupiah(x.dpp)}</td><td>${rupiah(x.ppn)}</td><td>${rupiah(x.total)}</td><td><button class="btn" onclick="editDoc('po','${x.id}')">Edit</button> <button class="btn" onclick="duplicateRecord('pos','${x.id}')">Duplikat</button> <button class="btn danger" onclick="deleteRecord('pos','${x.id}','${esc(x.no)}')">Hapus</button></td></tr>`);
+ tableDocs('inv-table',db.invoices,['No Invoice','Tanggal','Customer','DPP','PPN','Total','Terbayar','Status','Aksi'],x=>`<tr><td>${esc(x.no)}</td><td>${x.date}</td><td>${esc(customerName(x.customer))}</td><td>${rupiah(x.dpp)}</td><td>${rupiah(x.ppn)}</td><td>${rupiah(x.total)}</td><td>${rupiah(x.paid)}</td><td><span class="tag ${x.paid>=x.total?'ok':'warn'}">${x.paid>=x.total?'Lunas':x.paid?'Partial':'Belum Bayar'}</span></td><td><button class="btn" onclick="editDoc('inv','${x.id}')">Edit</button> <button class="btn" onclick="duplicateRecord('invoices','${x.id}')">Duplikat</button> <button class="btn danger" onclick="deleteRecord('invoices','${x.id}','${esc(x.no)}')">Hapus</button></td></tr>`);
+ tableDocs('pay-table',db.payments,['Tanggal','Jenis','Dokumen','Nominal','Metode','Keterangan','Aksi'],x=>`<tr><td>${x.date}</td><td>${x.type}</td><td>${esc(x.doc)}</td><td>${rupiah(x.amount)}</td><td>${esc(x.method)}</td><td>${esc(x.note)}</td><td><button class="btn danger" onclick="deletePayment('${x.id}')">Hapus</button></td></tr>`);
+ tableDocs('cash-table',db.cash,['Tanggal','Jenis','Kategori','Akun','Nominal','Keterangan','Aksi'],x=>`<tr><td>${x.date}</td><td>${x.type}</td><td>${esc(x.category)}</td><td>${esc(x.account)}</td><td>${rupiah(x.amount)}</td><td>${esc(x.note)}</td><td><button class="btn danger" onclick="deleteCash('${x.id}')">Hapus</button></td></tr>`);
+ tableDocs('worker-table',db.workers,['Tukang','Proyek','Borongan','Kasbon','Sudah Dibayar','Sisa','Aksi'],x=>`<tr><td>${esc(x.name)}</td><td>${esc(projectName(x.project))}</td><td>${rupiah(x.contract)}</td><td>${rupiah(x.advance)}</td><td>${rupiah(x.paid)}</td><td>${rupiah(x.contract-x.advance-x.paid)}</td><td><button class="btn danger" onclick="deleteRecord('workers','${x.id}','${esc(x.name)}')">Hapus</button></td></tr>`)
+}
+function deletePayment(id){let p=db.payments.find(x=>x.id===id);if(!p||!confirm('Hapus pembayaran ini? Saldo kas/bank terkait juga akan dibalik.'))return;db.payments=db.payments.filter(x=>x.id!==id);let idx=p.cashId?db.cash.findIndex(x=>x.id===p.cashId):-1;if(idx<0)idx=db.cash.findIndex(x=>x.note===(p.note||p.doc)&&x.date===p.date&&x.amount===p.amount&&(x.category==='Pembayaran Customer'||x.category==='Pembayaran Supplier'));if(idx>=0)db.cash.splice(idx,1);if(p.type==='Customer'){let inv=db.invoices.find(x=>x.no===p.doc);if(inv)inv.paid=Math.max(0,(inv.paid||0)-p.amount)}save()}
+function deleteCash(id){if(!confirm('Hapus transaksi kas/bank ini?'))return;db.cash=db.cash.filter(x=>x.id!==id);save()}
+function dashboard(){let balance=db.cash.reduce((a,x)=>a+(x.type==='Masuk'?x.amount:-x.amount),0), receivable=db.invoices.reduce((a,x)=>a+Math.max(0,x.total-(x.paid||0)),0), project=db.projects.filter(x=>x.status!=='Selesai').reduce((a,x)=>a+x.value,0),sales=db.invoices.reduce((a,x)=>a+x.dpp,0),cost=db.pos.reduce((a,x)=>a+x.dpp,0),out=db.invoices.reduce((a,x)=>a+x.ppn,0),inn=db.pos.reduce((a,x)=>a+x.ppn,0);document.getElementById('s-balance').textContent=rupiah(balance);document.getElementById('s-receivable').textContent=rupiah(receivable);document.getElementById('s-project').textContent=rupiah(project);document.getElementById('s-profit').textContent=rupiah(sales-cost);document.getElementById('s-out').textContent=rupiah(out);document.getElementById('s-in').textContent=rupiah(inn);document.getElementById('s-tax').textContent=rupiah(out-inn);let all=[...db.cash.map(x=>({date:x.date,type:x.type,note:x.note||x.category,val:(x.type==='Masuk'?1:-1)*x.amount})),...db.invoices.map(x=>({date:x.date,type:'Invoice',note:x.no,val:x.total}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);document.getElementById('recent').innerHTML=all.length?all.map(x=>`<tr><td>${x.date}</td><td>${x.type}</td><td>${esc(x.note)}</td><td>${rupiah(x.val)}</td></tr>`).join(''):`<tr><td colspan="4" class="empty">Belum ada transaksi.</td></tr>`}
+function report(){let projects=db.projects.map(p=>{let sales=db.invoices.filter(x=>x.project===p.id).reduce((a,x)=>a+x.dpp,0),cost=db.pos.filter(x=>x.project===p.id).reduce((a,x)=>a+x.dpp,0);return `<tr><td>${esc(p.no)}</td><td>${esc(p.name)}</td><td>${rupiah(p.value)}</td><td>${rupiah(sales)}</td><td>${rupiah(cost)}</td><td>${rupiah(sales-cost)}</td></tr>`}).join('');document.getElementById('report-body').innerHTML=`<div class="section-head"><h2>Laba per Proyek</h2></div><div class="table-wrap"><table class="table"><thead><tr><th>Proyek</th><th>Nama</th><th>Kontrak</th><th>Penjualan DPP</th><th>Biaya DPP</th><th>Laba</th></tr></thead><tbody>${projects||`<tr><td colspan="6" class="empty">Belum ada proyek.</td></tr>`}</tbody></table></div>`}
+
+function escPrint(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function customerName(id){return db.customers.find(x=>x.id===id)?.name||'-'}
+function supplierName(id){return db.suppliers.find(x=>x.id===id)?.name||'-'}
+function projectName(id){return db.projects.find(x=>x.id===id)?.name||'-'}
+function makePrintArea(html){let old=document.getElementById('print-area');if(old)old.remove();let el=document.createElement('div');el.id='print-area';el.innerHTML=html;document.body.appendChild(el);document.body.classList.add('printing');setTimeout(()=>{window.print();setTimeout(()=>{document.body.classList.remove('printing');el.remove()},300)},50)}
+function docRows(rows){return rows.map((r,i)=>`<tr><td style="text-align:center">${i+1}</td><td>${escPrint(r.name)}</td><td style="text-align:right">${r.qty}</td><td>${escPrint(r.unit)}</td><td style="text-align:right">${rupiah(r.price)}</td><td style="text-align:right">${rupiah(r.total)}</td></tr>`).join('')}
+function docPrint(kind,d){
+let isPO=kind==='PO', partner=isPO?supplierName(d.supplier):customerName(d.customer);
+let meta=isPO?[
+['Supplier',partner],['Tanggal',d.date],['Proyek',projectName(d.project)],['Alamat Kirim',d.ship||'-'],['Status Pajak',d.tax],['No. PO',d.no]
+]:[['Customer',partner],['Tanggal',d.date],['Proyek',projectName(d.project)],['Jatuh Tempo',d.due||'-'],['Status Pajak',d.tax],['No. Invoice',d.no]];
+let m=meta.map(x=>`<div><b>${x[0]}</b><br>${escPrint(x[1])}</div>`).join('');
+let html=`<div class="print-doc">
+<div class="print-head"><div class="print-brand"><img src="logo.png" class="print-logo"> <span>ATHAR JAYA KONTRUKSI<small>Jl. Raya Serang Km24, Griya Sutera Balaraja Blok D9/15 Talagasari, Balaraja, Kab. Tangerang Banten.<br>NPWP: 1000 0000 1149 4009</small></span></div><div class="print-title"><h1>${isPO?'PURCHASE ORDER':'INVOICE'}</h1><div>${escPrint(d.no)}</div></div></div>
+<div class="print-meta">${m}</div>
+<table class="print-table"><thead><tr><th style="width:5%">No</th><th>Item / Jasa</th><th style="width:10%">Qty</th><th style="width:12%">Satuan</th><th style="width:18%">Harga</th><th style="width:20%">Jumlah</th></tr></thead><tbody>${docRows(d.rows)}</tbody></table>
+<div class="print-totals"><div><span>DPP / Subtotal</span><b>${rupiah(d.dpp)}</b></div><div><span>PPN 11%</span><b>${rupiah(d.ppn)}</b></div><div class="grand"><span>TOTAL</span><b>${rupiah(d.total)}</b></div></div>
+<div class="print-note">${isPO?'Mohon proses pesanan sesuai rincian di atas.':'Mohon melakukan pembayaran sesuai nominal dan jatuh tempo yang tercantum.'}<br><b>Rekening Pembayaran:</b> BCA 7112993862 a.n Athar Jaya Kontruksi PT</div>
+<div class="print-sign"><div class="signbox">Athar Jaya Kontruksi<div class="space"></div><b>________________________</b></div></div>
+</div>`;
+makePrintArea(html)}
+function latestOrForm(arr,no,kind){let d=arr.find(x=>x.no===no)||arr[arr.length-1];if(!d){alert('Belum ada dokumen yang tersimpan. Simpan dulu.');return}docPrint(kind,d)}
+function previewPO(){latestOrForm(db.pos,document.getElementById('po-no').value,'PO')}
+function previewInvoice(){latestOrForm(db.invoices,document.getElementById('inv-no').value,'INVOICE')}
+
+
+
+async function sendPOWA(){
+  const d=db.pos.find(x=>x.no===document.getElementById('po-no').value)||db.pos[db.pos.length-1];
+  if(!d){alert('Simpan PO dulu.');return}
+  const sp=db.suppliers.find(x=>x.id===d.supplier);
+  if(!sp?.wa){alert('Nomor WhatsApp supplier belum diisi di Master Supplier.');return}
+  try{
+    const r=await fetch('/api/whatsapp/send-po',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({document:d,recipient:sp.wa,recipientName:sp.name})});
+    const j=await r.json(); if(!r.ok) throw new Error(j.error||'Gagal mengirim WhatsApp');
+    alert('PO berhasil dikirim melalui WhatsApp.');
+  }catch(e){alert(e.message+'\\nPastikan server/API WhatsApp sudah dikonfigurasi.');}
+}
+async function sendInvoiceWA(){
+  const d=db.invoices.find(x=>x.no===document.getElementById('inv-no').value)||db.invoices[db.invoices.length-1];
+  if(!d){alert('Simpan invoice dulu.');return}
+  const c=db.customers.find(x=>x.id===d.customer);
+  if(!c?.wa){alert('Nomor WhatsApp customer belum diisi di Master Customer.');return}
+  try{
+    const r=await fetch('/api/whatsapp/send-invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({document:d,recipient:c.wa,recipientName:c.name})});
+    const j=await r.json(); if(!r.ok) throw new Error(j.error||'Gagal mengirim WhatsApp');
+    alert('Invoice berhasil dikirim melalui WhatsApp.');
+  }catch(e){alert(e.message+'\\nPastikan server/API WhatsApp sudah dikonfigurasi.');}
+}
+function waSetupInfo(){
+  alert('Integrasi WhatsApp memakai Meta WhatsApp Cloud API. Token dan Phone Number ID disimpan di server (.env), bukan di browser. Lihat README untuk setup.');
+}
+function exportJSON(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='athar-jaya-data.json';a.click()}
+function bindDocDates(){[['so','sales'],['po','pos'],['inv','invoices']].forEach(([p,k])=>{const el=document.getElementById(p+'-date');if(el&&!el.dataset.bound){el.dataset.bound='1';el.addEventListener('change',()=>{const no=document.getElementById(p+'-no');if(!editing[p]&&!no.value)no.value=nextDoc('AJK',db[k],el.value)})}})}
+function refreshAll(){bindDocDates();setupSelects();setAutoDocNumbers();ensureDocNumbers();renderMaster('customer');renderMaster('supplier');renderMaster('item');renderProjects();renderDocs();dashboard();report();['so-rows','po-rows','inv-rows'].forEach(id=>{if(!document.getElementById(id).children.length)addRow(id.split('-')[0]==='so'?'so':id.split('-')[0]==='po'?'po':'inv')});['so-date','po-date','inv-date','pay-date','cash-date'].forEach(id=>{if(document.getElementById(id))document.getElementById(id).value ||= today()})}
+showPage('dashboard');
+</script>
+</body></html>
