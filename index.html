@@ -129,7 +129,93 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:fle
 <section id="report" class="page"><div class="card"><h2>Laporan</h2><p style="color:var(--muted)">Versi v1 menyediakan ringkasan transaksi dari seluruh modul. Gunakan tombol di bawah untuk mengekspor data mentah.</p><button class="btn primary" onclick="exportJSON()">Export Data JSON</button></div><div class="section" id="report-body"></div></section>
 </main></div>
 
-<div id="login-overlay" class="login-overlay" style="display:flex"><div class="login-box"><div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#2563eb">ATHAR JAYA KONTRUKSI</div><h1>Admin Login</h1><p>Masuk untuk mengakses data administrasi & keuangan.</p><input id="login-user" autocomplete="username" placeholder="Username"><input id="login-pass" type="password" autocomplete="current-password" placeholder="Password"><div id="login-error" class="login-error"></div><button class="btn primary" style="width:100%;margin-top:8px" onclick="doLogin()">Masuk</button><div style="font-size:10px;color:#94a3b8;margin-top:12px">Username/password awal diatur oleh administrator server.</div></div></div><div id="modal" style="display:none;position:fixed;inset:0;background:#0008;z-index:10;padding:25px;overflow:auto"><div class="form" style="max-width:700px;margin:20px auto"><div id="modal-content"></div></div></div>
+<div id="login-overlay" class="login-overlay" style="display:flex;position:fixed;inset:0;z-index:9999;pointer-events:auto;">
+  <div class="login-box" style="pointer-events:auto;">
+    
+    <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#2563eb">
+      ATHAR JAYA KONTRUKSI
+    </div>
+
+    <h1>Admin Login</h1>
+
+    <p>Masuk untuk mengakses data administrasi & keuangan.</p>
+
+    <input
+      id="login-user"
+      type="text"
+      autocomplete="username"
+      placeholder="Username"
+      style="display:block;width:100%;box-sizing:border-box;pointer-events:auto;user-select:text;"
+    >
+
+    <input
+      id="login-pass"
+      type="password"
+      autocomplete="current-password"
+      placeholder="Password"
+      style="display:block;width:100%;box-sizing:border-box;pointer-events:auto;user-select:text;"
+    >
+
+    <div id="login-error" class="login-error"></div>
+
+    <button
+      type="button"
+      class="btn primary"
+      style="width:100%;margin-top:8px"
+      onclick="doLogin()"
+    >
+      Masuk
+    </button>
+
+    <div style="font-size:10px;color:#94a3b8;margin-top:12px">
+      Username/password awal diatur oleh administrator server.
+    </div>
+
+  </div>
+</div><div id="login-overlay" class="login-overlay" style="display:flex;position:fixed;inset:0;z-index:9999;pointer-events:auto;">
+  <div class="login-box" style="pointer-events:auto;">
+    
+    <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#2563eb">
+      ATHAR JAYA KONTRUKSI
+    </div>
+
+    <h1>Admin Login</h1>
+
+    <p>Masuk untuk mengakses data administrasi & keuangan.</p>
+
+    <input
+      id="login-user"
+      type="text"
+      autocomplete="username"
+      placeholder="Username"
+      style="display:block;width:100%;box-sizing:border-box;pointer-events:auto;user-select:text;"
+    >
+
+    <input
+      id="login-pass"
+      type="password"
+      autocomplete="current-password"
+      placeholder="Password"
+      style="display:block;width:100%;box-sizing:border-box;pointer-events:auto;user-select:text;"
+    >
+
+    <div id="login-error" class="login-error"></div>
+
+    <button
+      type="button"
+      class="btn primary"
+      style="width:100%;margin-top:8px"
+      onclick="doLogin()"
+    >
+      Masuk
+    </button>
+
+    <div style="font-size:10px;color:#94a3b8;margin-top:12px">
+      Username/password awal diatur oleh administrator server.
+    </div>
+
+  </div>
+</div><div id="modal" style="display:none;position:fixed;inset:0;background:#0008;z-index:10;padding:25px;overflow:auto"><div class="form" style="max-width:700px;margin:20px auto"><div id="modal-content"></div></div></div>
 <script>
 let authToken=localStorage.getItem('athar_jaya_auth')||'';
 const nativeFetch=window.fetch.bind(window);
